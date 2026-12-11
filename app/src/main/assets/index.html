@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111318">
+  <meta name="description" content="Bản tin nghiên cứu về công nghệ, khoa học, thiết kế, nghệ thuật và giáo dục.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>NEXUS — Technology & Art Briefing</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="NEXUS trang chủ">
+        <span class="brand-mark">N</span>
+        <span><strong>NEXUS</strong><small>TECHNOLOGY × ART BRIEFING</small></span>
+      </a>
+      <button id="installBtn" class="install-btn" hidden>Cài ứng dụng</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="live-dot"></span> DAILY INTELLIGENCE</div>
+        <h1>Nhìn thấy<br><em>những kết nối</em><br>đang hình thành.</h1>
+        <p>Bản tin chọn lọc tại giao điểm của công nghệ, khoa học, thiết kế, nghệ thuật và giáo dục.</p>
+        <div class="hero-meta"><span id="todayLabel"></span><span>•</span><span>VOL. 01 / 2026</span></div>
+      </section>
+
+      <section class="section-head">
+        <div><div class="eyebrow">CURATED SIGNALS</div><h2>Bản tin hôm nay</h2></div>
+        <span class="count" id="articleCount">00 BÀI</span>
+      </section>
+
+      <div class="toolbar">
+        <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Tìm chủ đề, công nghệ, tác giả..." autocomplete="off"></label>
+        <button id="savedToggle" class="saved-toggle" aria-pressed="false">☆ Đã lưu</button>
+      </div>
+      <nav class="filters" id="filters" aria-label="Lọc chủ đề">
+        <button class="filter active" data-category="Tất cả">Tất cả</button>
+        <button class="filter" data-category="AI & Khoa học">AI & Khoa học</button>
+        <button class="filter" data-category="Thiết kế">Thiết kế</button>
+        <button class="filter" data-category="Nghệ thuật">Nghệ thuật</button>
+        <button class="filter" data-category="Giáo dục">Giáo dục</button>
+      </nav>
+
+      <section id="articleList" class="article-list" aria-live="polite"></section>
+
+      <section class="insight-card">
+        <div class="eyebrow">THE BIGGER PICTURE</div>
+        <h2>Ba chuyển dịch<br>đáng quan sát</h2>
+        <ol>
+          <li><b>AI tạo nội dung → AI tham gia tạo tri thức.</b><span>Ranh giới giữa công cụ sáng tạo và cộng sự nghiên cứu đang dịch chuyển.</span></li>
+          <li><b>Thiết kế hình thức → thiết kế hệ thống.</b><span>Workflow, dữ liệu và tương tác trở thành vật liệu thiết kế.</span></li>
+          <li><b>Truyền đạt → kiến tạo trải nghiệm tri thức.</b><span>Giáo dục cần giúp người học diễn giải, kiểm chứng và kết nối thông tin.</span></li>
+        </ol>
+      </section>
+
+      <footer>
+        <div class="footer-brand">NEXUS<span> / FIELD NOTES</span></div>
+        <p>Curiosity, with a critical lens.</p>
+        <small>Nội dung mẫu minh họa. Bản tin thực tế cần được cập nhật và kiểm chứng nguồn trước khi xuất bản.</small>
+      </footer>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Điều hướng">
+      <a class="nav-item active" href="#top" data-nav="home"><span>⌂</span><small>Tổng quan</small></a>
+      <a class="nav-item" href="#articleList" data-nav="explore"><span>⌕</span><small>Khám phá</small></a>
+      <button class="nav-item" id="navSaved" data-nav="saved"><span>☆</span><small>Đã lưu</small></button>
+      <a class="nav-item" href="#about" data-nav="about"><span>ⓘ</span><small>Giới thiệu</small></a>
+    </nav>
+  </div>
+
+  <dialog id="articleDialog">
+    <div class="dialog-top"><span class="eyebrow" id="dialogCategory"></span><button id="closeDialog" aria-label="Đóng">×</button></div>
+    <div class="dialog-content">
+      <div class="dialog-date" id="dialogDate"></div>
+      <h2 id="dialogTitle"></h2>
+      <p class="dialog-summary" id="dialogSummary"></p>
+      <div class="dialog-body" id="dialogBody"></div>
+      <div class="dialog-actions"><button id="dialogSave" class="primary-action">☆ Lưu bài viết</button><a id="dialogSource" class="source-link" href="#" target="_blank" rel="noopener">Mở nguồn ↗</a></div>
+    </div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
